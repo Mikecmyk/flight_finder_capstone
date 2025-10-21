@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyWings – The Pride of Africa</title>
+  <!-- <link rel="stylesheet" href="styles.css">  -->
+</head>
+<body>
+<style>
+    /* Reset + base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f9f9f9;
+  color: #222;
+  /* Reduced padding-top because of the margin-top on .hero */
+  padding-top: 0; 
+}
+
+/* Utility for accessibility */
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Colors matching KQ style */
+:root {
+  --brand-red: #d21034;
+  --white: #ffffff;
+  --dark-grey: #333333;
+  --light-grey: #f2f2f2;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 8%;
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  height: 90px; /* Added height for consistent offset */
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--dark-grey);
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: var(--brand-red);
+}
+
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-center a {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--dark-grey); /* Changed to dark-grey since primary-color wasn't defined */
+  text-align: center;
+}
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  background: url('https://images.unsplash.com/photo-1529078155058-5d716f45d604?auto=format&fit=crop&w=1400') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8%;
+  /* Removed margin-top, as it's not needed if body padding-top is removed */
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+  position: relative;
+  color: var(--white);
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-size: 3em;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+/* Search bar styles (Now targeting the form ID) */
+#hero-search-form {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#hero-search-form input,
+#hero-search-form button {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+#hero-search-form input {
+  width: 180px;
+}
+
+#hero-search-form button {
+  background: var(--brand-red);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#hero-search-form button:hover {
+  background: #a50a25;
+}
+
+/* Flight Results Section */
+#flight-results {
+  padding: 70px 8%;
+  text-align: center;
+  background: var(--white);
+}
+
+#flight-results h2 {
+    font-size: 2em;
+    color: var(--brand-red);
+    margin-bottom: 30px;
+}
+
+.flight-offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.flight-card {
+    border: 1px solid var(--light-grey);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+.flight-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.flight-card h3 {
+    color: var(--dark-grey);
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.flight-card p {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.flight-card strong {
+    color: var(--brand-red);
+}
+
+.confirm-btn {
+    background: var(--brand-red);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.confirm-btn:hover {
+    background: #a50a25;
+}
+
+
+/* Destinations Section */
+.destinations {
+  padding: 70px 8%;
+  text-align: center;
+  background: var(--light-grey);
+}
+
+.destinations h2 {
+  font-size: 2.2em;
+  margin-bottom: 40px;
+  color: var(--dark-grey);
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.dest-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.dest-card:hover {
+  transform: translateY(-6px);
+}
+
+.dest-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.dest-card h3 {
+  padding: 15px;
+  font-size: 1.1em;
+  color: var(--brand-red);
+}
+
+
+/* Why Fly With Us Section */
+.why-us {
+  padding: 80px 8%;
+  background: #fff;
+  text-align: center;
+}
+
+.why-us h2 {
+  font-size: 2.2em;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+}
+
+.sub-text {
+  color: #555;
+  margin-bottom: 50px;
+  font-size: 1.1em;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.why-card {
+  background: var(--light-grey);
+  border-radius: 10px;
+  padding: 30px 20px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.why-card img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.why-card h3 {
+  color: var(--brand-red);
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  color: #444;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+
+/* Special Offers Section */
+.special-offers {
+  padding: 80px 8%;
+  background: var(--light-grey);
+  text-align: center;
+}
+
+.special-offers h2 {
+  font-size: 2.2em;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+}
+
+.special-offers .sub-text {
+  color: #555;
+  margin-bottom: 50px;
+  font-size: 1.1em;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.offer-card {
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.offer-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.offer-content {
+  padding: 20px;
+  text-align: left;
+}
+
+.offer-content h3 {
+  color: var(--brand-red);
+  margin-bottom: 8px;
+}
+
+.offer-content p {
+  color: #444;
+  margin-bottom: 15px;
+}
+
+.offer-content button {
+  background: var(--brand-red);
+  color: var(--white);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.offer-content button:hover {
+  background: #a50a25;
+}
+
+
+/* Image Gallery Section */
+.image-gallery {
+  padding: 80px 8%;
+  background: #fff;
+  text-align: center;
+}
+
+.image-gallery h2 {
+  font-size: 2.2em;
+  color: var(--brand-red);
+  margin-bottom: 10px;
+}
+
+.image-gallery .sub-text {
+  color: #555;
+  margin-bottom: 50px;
+  font-size: 1.1em;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Plan Your Trip Section */
+.plan-trip {
+  background: #f8f8f8;
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.plan-trip h2 {
+  color: var(--brand-red);
+  font-size: 2.2em;
+  margin-bottom: 10px;
+}
+
+.plan-trip .plan-subtext {
+  color: #555;
+  font-size: 1.1em;
+  margin-bottom: 50px;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.plan-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 40px 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.plan-card img {
+  width: 60px;
+  margin-bottom: 20px;
+}
+
+.plan-card h3 {
+  color: #222;
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.plan-card p {
+  color: #666;
+  font-size: 1em;
+  margin-bottom: 25px;
+}
+
+.plan-card button {
+  background: var(--brand-red);
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.plan-card button:hover {
+  background: #b70e22;
+}
+
+/* Footer Section */
+.footer {
+  background: var(--brand-red);
+  color: #fff;
+  padding: 60px 8% 30px;
+  margin-top: 60px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.footer-logo img {
+  width: 150px;
+  margin-bottom: 10px;
+}
+
+.footer-logo p {
+  font-size: 0.95em;
+  color: #f2f2f2;
+}
+
+.footer-links h4,
+.footer-social h4 {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 8px 0;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #ffd7d7;
+}
+
+.social-icons a img {
+  width: 28px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a img:hover {
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  padding-top: 15px;
+  font-size: 0.9em;
+  color: #eee;
+}
+
+
+.book-flight-page {
+  padding: 100px 8%;
+  text-align: center;
+  background: #f8f8f8;
+}
+
+.book-flight-page h1 {
+  color: var(--brand-red);
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.book-flight-page p {
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  background: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.booking-form .form-group {
+  text-align: left;
+}
+
+.booking-form label {
+  display: block;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.booking-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+}
+
+.booking-form button {
+  grid-column: span 2;
+  background: var(--brand-red);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.booking-form button:hover {
+  background: #b70e22;
+}
+
+.deals-page {
+  padding: 100px 8%;
+  background: #f8f8f8;
+  text-align: center;
+}
+
+.deals-page h1 {
+  color: var(--brand-red);
+  font-size: 2.4em;
+  margin-bottom: 10px;
+}
+
+.deals-page .sub-text {
+  color: #555;
+  margin-bottom: 50px;
+  font-size: 1.1em;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
+}
+
+.deal-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.deal-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.deal-info {
+  background: #fff;
+  padding: 25px;
+  text-align: left;
+}
+
+.deal-info h3 {
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.deal-info p {
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.deal-info span {
+  color: var(--brand-red);
+  font-weight: bold;
+}
+
+.deal-info button {
+  background: var(--brand-red);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.deal-info button:hover {
+  background: #b70e22;
+}
+
+
+
+</style>
+  <nav class="navbar">
+  <div class="logo">
+    <img src="../static/kenyaairwaysicon.png" alt="Logo">
+  </div>
+
+  <div class="nav-center">
+    <a href="index.html">MZEE BABA AIRWAYS THE BEST FLIGHTS YOU CAN EVER BOOK</a>
+  </div>
+</nav>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Fly Beyond Limits with SkyWings</h1>
+      <p>Discover Africa and the world with comfort, style and ease. (Please use IATA codes like NBO, LHR for search)</p>
+
+      <form id="hero-search-form" class="search-bar">
+        <label for="origin-hero" class="visually-hidden">From</label>
+        <input id="origin-hero" type="text" placeholder="Departure IATA (e.g., NBO)" title="Departure IATA code" required>
+
+        <label for="destination-hero" class="visually-hidden">To</label>
+        <input id="destination-hero" type="text" placeholder="Destination IATA (e.g., CDG)" title="Destination IATA code" required>
+
+        <label for="departureDate-hero" class="visually-hidden">Date</label>
+        <input id="departureDate-hero" type="date" title="Departure date" required>
+        
+        <label for="adults-hero" class="visually-hidden">Adults</label>
+        <input id="adults-hero" type="number" min="1" max="9" value="1" placeholder="Adults" title="Number of adults" required>
+
+        <button type="submit">Search Flights</button>
+      </form>
+    </div>
+  </section>
+  
+  <section id="flight-results">
+      <h2 style="color: #555; font-size: 1.8em;">Search results will appear here</h2>
+  </section>
+
+  <section class="destinations">
+    <h2>Explore Our Top Routes</h2>
+    <div class="dest-grid">
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=400" alt="Paris, France">
+        <h3>Paris, France</h3>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?auto=format&fit=crop&w=400" alt="Tokyo, Japan">
+        <h3>Tokyo, Japan</h3>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400" alt="New York, USA">
+        <h3>New York, USA</h3>
+      </div>
+      <div class="dest-card">
+        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400" alt="Dubai, UAE">
+        <h3>Dubai, UAE</h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us">
+  <h2>Why Fly With SkyWings</h2>
+  <p class="sub-text">We make every journey smooth, safe, and unforgettable.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048317.png" alt="Comfort">
+      <h3>Ultimate Comfort</h3>
+      <p>Relax in spacious seats, enjoy premium meals, and personalized service throughout your flight.</p>
+    </div>
+
+    <div class="why-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3649/3649463.png" alt="Safety">
+      <h3>World-Class Safety</h3>
+      <p>We uphold the highest safety standards to ensure peace of mind while you travel with us.</p>
+    </div>
+
+    <div class="why-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149316.png" alt="Global">
+      <h3>Global Destinations</h3>
+      <p>Fly to over 70 destinations across Africa, Europe, Asia, and the Americas with ease.</p>
+    </div>
+
+    <div class="why-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3523/3523063.png" alt="Rewards">
+      <h3>SkyMiles Rewards</h3>
+      <p>Earn miles with every flight and redeem them for upgrades, free tickets, and exclusive deals.</p>
+    </div>
+  </div>
+</section>
+
+<section class="special-offers">
+  <h2>Special Offers & Promotions</h2>
+  <p class="sub-text">Grab limited-time flight deals and explore the world for less.</p>
+
+  <div class="offers-grid">
+    <div class="offer-card">
+      <img src="static/nairobicity.jpg" alt="Nairobi to Paris">
+      <div class="offer-content">
+        <h3>Nairobi ✈ Paris</h3>
+        <p>Return from <strong>$599</strong> | Fly in style and comfort</p>
+        <button onclick="window.location.href='book.html'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400" alt="Nairobi to Dubai">
+      <div class="offer-content">
+        <h3>Nairobi ✈ Dubai</h3>
+        <p>One-way from <strong>$399</strong> | Discover the city of gold</p>
+        <button onclick="window.location.href='book.html'">Book Now</button>
+      </div>
+    </div>
+
+    <div class="offer-card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400" alt="Nairobi to London">
+      <div class="offer-content">
+        <h3>Nairobi ✈ London</h3>
+        <p>Return from <strong>$749</strong> | Experience royal elegance</p>
+        <button onclick="window.location.href='book.html'">Book Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="image-gallery">
+  <h2>Discover the World with Us</h2>
+  <p class="sub-text">From breathtaking landscapes to vibrant cities — see where we can take you.</p>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900" alt="Mount Kenya">
+    <img src="static/pariscity.jpg" alt="Paris">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900" alt="Maldives">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900" alt="Dubai">
+    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900" alt="Cape Town">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900" alt="London">
+    <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=900" alt="Zanzibar">
+    <img src="static/newyorkcity.jpg" alt="New York">
+  </div>
+</section>
+
+<section class="plan-trip">
+  <h2>Plan Your Trip</h2>
+  <p class="plan-subtext">Everything you need for a smooth, unforgettable journey.</p>
+
+  <div class="plan-grid">
+    <div class="plan-card">
+      <img src="https://img.icons8.com/ios-filled/100/fa314a/airplane-take-off.png" alt="Book Flight">
+      <h3>Book Your Flight</h3>
+      <p>Find the best fares to your favorite destinations with flexible dates and options.</p>
+      <button>Book Now</button>
+    </div>
+
+    <div class="plan-card">
+      <img src="static/hotelicon.png" alt="Hotels">
+      <h3>Find Hotels</h3>
+      <p>Discover premium hotels and exclusive deals to make your stay as comfortable as possible.</p>
+      <button>Explore</button>
+    </div>
+
+    <div class="plan-card">
+      <img src="https://img.icons8.com/ios-filled/100/fa314a/earth-planet.png" alt="Destinations">
+      <h3>Explore Destinations</h3>
+      <p>From African adventures to world capitals — see where we can take you next.</p>
+      <button>Discover</button>
+    </div>
+
+    <div class="plan-card">
+      <img src="https://img.icons8.com/ios-filled/100/fa314a/boarding-pass.png" alt="Manage Booking">
+      <h3>Manage Booking</h3>
+      <p>Change flight dates, upgrade seats, or add extra baggage — easily manage your booking.</p>
+      <button>Manage</button>
+    </div>
+  </div>
+</section>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Flight | SkyLink Airways</title>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+</head>
+<body>
+
+  <!-- Navbar -->
+  <!-- <nav class="navbar">
+    <div class="logo">
+      <img src="images/kenyaairwaysicon.png" alt="Logo">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="book.html" class="active">Book a Flight</a></li>
+      <li><a href="deals.html">Destination Deals</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav> -->
+
+  <!-- Book a Flight Section -->
+  <section class="book-flight-page">
+    <h1>Book Your Flight</h1>
+    <p>Find the best routes and fares for your next journey.</p>
+
+    <form class="booking-form">
+      <div class="form-group">
+        <label for="from">From</label>
+        <input type="text" id="from" placeholder="Enter departure city">
+      </div>
+
+      <div class="form-group">
+        <label for="to">To</label>
+        <input type="text" id="to" placeholder="Enter destination city">
+      </div>
+
+      <div class="form-group">
+        <label for="depart">Departure Date</label>
+        <input type="date" id="depart">
+      </div>
+
+      <div class="form-group">
+        <label for="return">Return Date</label>
+        <input type="date" id="return">
+      </div>
+
+      <div class="form-group">
+        <label for="passengers">Passengers</label>
+        <input type="number" id="passengers" min="1" max="10" value="1">
+      </div>
+
+      <button type="submit">Search Flights</button>
+    </form>
+  </section>
+
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destination Deals | SkyLink Airways</title>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+</head>
+<body>
+
+  <!-- Navbar -->
+  <!-- <nav class="navbar">
+    <div class="logo">
+      <img src="images/kenyaairwaysicon.png" alt="Logo">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="book.html">Book a Flight</a></li>
+      <li><a href="deals.html" class="active">Destination Deals</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav> -->
+
+  <!-- Destination Deals Section -->
+  <section class="deals-page">
+    <h1>Destination Deals</h1>
+    <p class="sub-text">Exclusive offers to your dream destinations — book now and save big!</p>
+
+    <div class="deals-grid">
+      <div class="deal-card">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800" alt="Paris">
+        <div class="deal-info">
+          <h3>Nairobi → Paris</h3>
+          <p>Save up to <span>25%</span> on round trips this month.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800" alt="Dubai">
+        <div class="deal-info">
+          <h3>Nairobi to Dubai</h3>
+          <p>Experience luxury shopping and desert adventures with <span>20% off</span>.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <img src="static/londoncity.jpg" alt="Cape Town">
+        <div class="deal-info">
+          <h3>Nairobi to Canada</h3>
+          <p>Enjoy breathtaking views and culture with <span>30% off</span> flights.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+
+      <div class="deal-card">
+        <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=800" alt="London">
+        <div class="deal-info">
+          <h3>Nairobi to London</h3>
+          <p>Fly business class with <span>special upgrade offers</span> all season.</p>
+          <button>Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - SkyLink Airways</title>
+    <style>
+        /* --- Contact Page Styles --- */
+        .contact-section {
+            padding: 80px 20px;
+            background: linear-gradient(to right, #f9f9f9, #ffffff);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: #d81b26;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-form label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background: #d81b26;
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #b01620;
+        }
+
+        .contact-info {
+            margin-top: 50px;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .map-container {
+            margin-top: 40px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        /* --- Footer Styles (Assuming they are needed for this page) --- */
+        .footer {
+            background: #232f3e;
+            color: #fff;
+            padding: 40px 20px 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo, .footer-links, .footer-social {
+            margin-bottom: 30px;
+        }
+
+        .footer-logo img {
+            margin-bottom: 10px;
+        }
+
+        .footer-links h4, .footer-social h4 {
+            color: #d81b26;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+            transition: color 0.2s;
+        }
+
+        .footer-links ul li a:hover {
+            color: #fff;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .social-icons img {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            filter: brightness(0) invert(1); /* Makes the icons white */
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #3a475a;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        </header>
+
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <p>Need help with bookings, baggage, or flight info? Get in touch and we’ll assist you shortly.</p>
+
+        <div class="contact-form">
+            <form action="https://formspree.io/f/mvgwnwpn" method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Type your message..." required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+
+            </div>
+
+        <div class="contact-info">
+            <p><strong>Email:</strong> support@skylinkairways.com</p>
+            <p><strong>Phone:</strong> +254 700 123 456</p>
+            <p><strong>Address:</strong> Jomo Kenyatta International Airport, Nairobi</p>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.019247963378!2d36.9259934740654!3d-1.3191675986762413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11351c9a8f4f%3A0x3e2b6f39e35743d7!2sJomo%20Kenyatta%20International%20Airport!5e0!3m2!1sen!2ske!4v1699462704201!5m2!1sen!2ske" allowfullscreen=""></iframe>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="https://img.icons8.com/ios-filled/100/ffffff/airplane-take-off.png" alt="Airline Logo" style="width: 50px;">
+                <p>Connecting Africa to the World.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Book a Flight</a></li>
+                    <li><a href="#">Destinations</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">Travel Info</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/facebook.png" alt="Facebook"></a>
+                    <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/twitter.png" alt="Twitter"></a>
+                    <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png" alt="Instagram"></a>
+                    <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/youtube-play.png" alt="YouTube"></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 SkyLink Airways. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchForm = document.getElementById('hero-search-form');
+            const resultsContainer = document.getElementById('flight-results');
+
+            if (searchForm) { // Check if the search form exists on this page
+                searchForm.addEventListener('submit', async (event) => {
+                    event.preventDefault(); // Stop the default page refresh/form submission
+
+                    // 1. Get user inputs and convert to uppercase for IATA consistency
+                    const origin = document.getElementById('origin-hero').value.toUpperCase();
+                    const destination = document.getElementById('destination-hero').value.toUpperCase();
+                    const departureDate = document.getElementById('departureDate-hero').value;
+                    const adults = parseInt(document.getElementById('adults-hero').value);
+                    
+                    // Basic validation
+                    if (!origin || !destination || !departureDate || adults < 1) {
+                        resultsContainer.innerHTML = '<p style="color: red; padding: 20px;">Please enter valid Origin (IATA), Destination (IATA), Departure Date, and number of Adults.</p>';
+                        return;
+                    }
+
+                    resultsContainer.innerHTML = '<p style="font-size: 1.2em; color: var(--brand-red); padding: 20px;">Searching for flights... Please wait. ✈️</p>';
+
+                    const searchData = {
+                        origin: origin,
+                        destination: destination,
+                        departureDate: departureDate,
+                        adults: adults
+                    };
+
+                    try {
+                        // 2. Send AJAX POST request to your Flask endpoint
+                        const response = await fetch('/search_flights', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(searchData),
+                        });
+
+                        const data = await response.json();
+
+                        // 3. Handle the response and display results
+                        if (data.success) {
+                            displayFlightOffers(data.offers, resultsContainer);
+                        } else {
+                            resultsContainer.innerHTML = `<p style="color: red; font-weight: bold; padding: 20px;">Search failed: ${data.error}</p>`;
+                        }
+
+                    } catch (error) {
+                        resultsContainer.innerHTML = '<p style="color: red; padding: 20px;">Network error. Could not connect to the Flask server.</p>';
+                        console.error('Fetch error:', error);
+                    }
+                });
+            }
+
+
+            // Function to dynamically build the HTML for the flight offers
+            function displayFlightOffers(offers, container) {
+                if (offers.length === 0) {
+                    container.innerHTML = '<h2>No Flights Found 🙁</h2><p style="margin-top: 10px;">Try adjusting your dates or destinations.</p>';
+                    return;
+                }
+
+                let html = `<h2>Found ${offers.length} Flight Offers:</h2>`;
+                html += '<div class="flight-offers-grid">';
+
+                offers.forEach(offer => {
+                    // Assuming the first itinerary and segment are what we want to display as the main offer
+                    const itinerary = offer.segments[0];
+                    
+                    html += `
+                        <div class="flight-card">
+                            <h3 style="color: var(--brand-red);">${itinerary.departureCity} → ${itinerary.arrivalCity}</h3>
+                            <p><strong>Airline:</strong> ${itinerary.airline}</p>
+                            <p><strong>Duration:</strong> ${itinerary.duration}</p>
+                            <p><strong>Departure:</strong> ${itinerary.departureTime}</p>
+                            <p style="font-size: 1.5em; margin: 15px 0;"><strong>Price:</strong> ${offer.price}</p>
+                            
+                            <div id="price-confirmation-${offer.offerId}" style="margin-top: 10px; font-size: 0.9em; color: #555;"></div>
+
+                            <button class="confirm-btn"
+                                onclick="confirmPrice('${encodeURIComponent(offer.fullOfferData)}', '${offer.offerId}')">
+                                Confirm Price & Book
+                            </button>
+                        </div>
+                    `;
+                });
+
+                html += '</div>';
+                container.innerHTML = html;
+            }
+
+            // Function to confirm price (links to your /confirm_price endpoint)
+            window.confirmPrice = async (encodedOfferData, offerId) => {
+                const fullOfferData = decodeURIComponent(encodedOfferData);
+                const confirmationDiv = document.getElementById(`price-confirmation-${offerId}`);
+                
+                confirmationDiv.innerHTML = 'Confirming price...';
+
+                try {
+                    const response = await fetch('/confirm_price', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ fullOfferData: fullOfferData }),
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        confirmationDiv.innerHTML = `✅ <strong style="color: green;">Final Price: ${data.confirmedPrice}</strong>`;
+                    } else {
+                        confirmationDiv.innerHTML = `<span style="color: red;">Pricing Error: ${data.error}</span>`;
+                    }
+                } catch (error) {
+                    confirmationDiv.innerHTML = '<span style="color: red;">Network error during confirmation.</span>';
+                    console.error('Price confirmation error:', error);
+                }
+            };
+
+        });
+    </script>
+
+</body>
+</html>
